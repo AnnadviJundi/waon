@@ -5,7 +5,7 @@ test("changes the background only when the empty page area is clicked", () => {
   vi.spyOn(Math, "random").mockReturnValue(0);
 
   render(<App />);
-  expect(screen.getByAltText("Waon")).toBeInTheDocument();
+  expect(screen.getByText("Waon")).toBeInTheDocument();
 
   const stage = screen.getByTestId("waon-stage");
   let background = screen.getByTestId("background-image");

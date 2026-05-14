@@ -1,5 +1,4 @@
 import { useState } from "react";
-import AmbientMixer from "./components/AmbientMixer";
 import FocusTimer from "./components/FocusTimer";
 import RainScene from "./components/RainScene";
 import SakuraLayer from "./components/SakuraLayer";
@@ -39,8 +38,7 @@ export default function App() {
           track={TRACKS[currentTrackIndex]}
         />
 
-        <div className="grid w-full max-w-2xl gap-4 md:grid-cols-[1.4fr_0.9fr]">
-          <AmbientMixer />
+        <div className="w-full max-w-sm">
           <FocusTimer
             onBreakStart={() => {
               setTimerMode("break");

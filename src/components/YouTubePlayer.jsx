@@ -138,7 +138,12 @@ export default function YouTubePlayer({
     <section className="w-full max-w-2xl rounded-[2rem] border border-clay/10 bg-white/[0.04] px-6 py-6 backdrop-blur-sm">
       <div className="sr-only" ref={hostRef} />
       <div className="mb-5 text-center">
-        <div className="text-2xl text-clay">{track.title}</div>
+        <div
+          className="animate-[waon-title-in_700ms_ease-out] text-2xl text-clay"
+          key={track.videoId}
+        >
+          {track.title}
+        </div>
         <div className="mt-1 text-sm uppercase tracking-[0.2em] text-sage/80">{track.artist}</div>
       </div>
 

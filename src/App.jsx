@@ -2,6 +2,7 @@ import { useState } from "react";
 import AmbientMixer from "./components/AmbientMixer";
 import FocusTimer from "./components/FocusTimer";
 import RainScene from "./components/RainScene";
+import SakuraLayer from "./components/SakuraLayer";
 import WaonLogo from "./components/WaonLogo";
 import YouTubePlayer from "./components/YouTubePlayer";
 import { TRACKS } from "./lib/tracks";
@@ -22,8 +23,9 @@ export default function App() {
       onClick={!hasStarted ? startSession : undefined}
     >
       <RainScene />
+      <SakuraLayer />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center gap-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center gap-8 px-1 sm:gap-10">
         <WaonLogo />
 
         <YouTubePlayer
@@ -37,7 +39,7 @@ export default function App() {
           track={TRACKS[currentTrackIndex]}
         />
 
-        <div className="flex w-full max-w-2xl flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        <div className="grid w-full max-w-2xl gap-4 md:grid-cols-[1.4fr_0.9fr]">
           <AmbientMixer />
           <FocusTimer
             onBreakStart={() => {

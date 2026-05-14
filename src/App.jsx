@@ -1,30 +1,44 @@
 import { useState } from "react";
+import FullscreenButton from "./components/FullscreenButton";
 import FocusTimer from "./components/FocusTimer";
 import RainScene from "./components/RainScene";
 import SakuraLayer from "./components/SakuraLayer";
 import WaonLogo from "./components/WaonLogo";
 import YouTubePlayer from "./components/YouTubePlayer";
+import { BACKGROUNDS, pickNextRandomIndex } from "./lib/backgrounds";
 import { TRACKS } from "./lib/tracks";
 
 export default function App() {
   const [hasStarted, setHasStarted] = useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const [currentBackgroundIndex, setCurrentBackgroundIndex] = useState(0);
   const [timerMode, setTimerMode] = useState("focus");
   const [shouldPauseForBreak, setShouldPauseForBreak] = useState(false);
 
-  const startSession = () => {
-    setHasStarted(true);
+  const handleBackgroundClick = () => {
+    if (!hasStarted) {
+      setHasStarted(true);
+    }
+
+    setCurrentBackgroundIndex((currentIndex) =>
+      pickNextRandomIndex(currentIndex, BACKGROUNDS.length)
+    );
   };
 
   return (
     <main
       className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-10 text-clay"
-      onClick={!hasStarted ? startSession : undefined}
+      data-testid="waon-stage"
+      onClick={handleBackgroundClick}
     >
-      <RainScene />
+      <RainScene imageUrl={BACKGROUNDS[currentBackgroundIndex]} />
       <SakuraLayer />
+      <FullscreenButton />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center gap-8 px-1 sm:gap-10">
+      <div
+        className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center gap-8 px-1 sm:gap-10"
+        onClick={(event) => event.stopPropagation()}
+      >
         <WaonLogo />
 
         <YouTubePlayer

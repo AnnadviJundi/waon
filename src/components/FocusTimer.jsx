@@ -43,11 +43,16 @@ export default function FocusTimer({ onBreakStart, onFocusResume }) {
   }, [mode, onBreakStart, onFocusResume, running]);
 
   return (
-    <section className="w-full rounded-[1.5rem] border border-clay/10 bg-white/[0.03] p-4 text-right">
-      <div className="font-serifjp text-3xl text-clay">{formatClock(remainingSeconds)}</div>
+    <section className="w-full rounded-[1.5rem] border border-clay/10 bg-white/[0.03] p-4 text-center backdrop-blur-sm md:min-h-[8.5rem] md:py-5">
+      <div className="mb-2 text-[0.65rem] uppercase tracking-[0.28em] text-sage/60">
+        {mode === "focus" ? "Focus" : "Break"}
+      </div>
+      <div className="font-serifjp text-3xl text-clay md:text-[2.1rem]">
+        {formatClock(remainingSeconds)}
+      </div>
       <button
         aria-label={running ? "Pause timer" : "Start timer"}
-        className="mt-3 rounded-full border border-clay/10 px-4 py-1 text-sm text-sage transition hover:bg-white/5"
+        className="mt-4 rounded-full border border-clay/10 px-4 py-1.5 text-sm text-sage transition hover:bg-white/5"
         onClick={() => setRunning((current) => !current)}
         type="button"
       >

@@ -95,62 +95,62 @@ export default function App() {
           track={activeTrack}
         />
 
-        <div className="w-full max-w-md rounded-[1.5rem] border border-clay/10 bg-black/10 p-3 backdrop-blur-sm">
-          <div className="flex items-center justify-between gap-3">
-            <button
-              aria-expanded={isUrlPanelOpen}
-              aria-label="Open custom YouTube URL input"
-              className="flex items-center gap-2 rounded-full border border-clay/10 px-3 py-1.5 text-sm text-sage transition hover:bg-white/5"
-              onClick={() => setIsUrlPanelOpen((current) => !current)}
-              type="button"
-            >
-              <FiLink2 size={14} />
-              <span>Custom URL</span>
-            </button>
-
-            {customTrack ? (
+        <div className="grid w-full max-w-2xl gap-4 md:grid-cols-[1.35fr_0.85fr] md:items-start">
+          <div className="w-full rounded-[1.5rem] border border-clay/10 bg-black/10 p-3 backdrop-blur-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <button
-                aria-label="Back to Waon playlist"
+                aria-expanded={isUrlPanelOpen}
+                aria-label="Open custom YouTube URL input"
                 className="flex items-center gap-2 rounded-full border border-clay/10 px-3 py-1.5 text-sm text-sage transition hover:bg-white/5"
-                onClick={resetToWaonPlaylist}
+                onClick={() => setIsUrlPanelOpen((current) => !current)}
                 type="button"
               >
-                <FiRotateCcw size={14} />
-                <span>Waon Playlist</span>
+                <FiLink2 size={14} />
+                <span>Custom URL</span>
               </button>
+
+              {customTrack ? (
+                <button
+                  aria-label="Back to Waon playlist"
+                  className="flex items-center gap-2 rounded-full border border-clay/10 px-3 py-1.5 text-sm text-sage transition hover:bg-white/5"
+                  onClick={resetToWaonPlaylist}
+                  type="button"
+                >
+                  <FiRotateCcw size={14} />
+                  <span>Waon Playlist</span>
+                </button>
+              ) : null}
+            </div>
+
+            {isUrlPanelOpen ? (
+              <div className="mt-3 space-y-3">
+                <input
+                  aria-label="YouTube URL"
+                  className="w-full rounded-2xl border border-clay/10 bg-black/15 px-4 py-3 text-sm text-clay outline-none placeholder:text-sage/45 focus:border-clay/30"
+                  onChange={(event) => setCustomUrlInput(event.target.value)}
+                  placeholder="Paste YouTube URL"
+                  type="text"
+                  value={customUrlInput}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    aria-label="Use YouTube URL"
+                    className="rounded-full border border-clay/10 px-4 py-2 text-sm text-clay transition hover:bg-white/5"
+                    onClick={applyCustomTrack}
+                    type="button"
+                  >
+                    Use URL
+                  </button>
+                  {customUrlError ? (
+                    <span className="text-xs uppercase tracking-[0.16em] text-[#d9b8a3]">
+                      {customUrlError}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
             ) : null}
           </div>
 
-          {isUrlPanelOpen ? (
-            <div className="mt-3 space-y-3">
-              <input
-                aria-label="YouTube URL"
-                className="w-full rounded-2xl border border-clay/10 bg-black/15 px-4 py-3 text-sm text-clay outline-none placeholder:text-sage/45 focus:border-clay/30"
-                onChange={(event) => setCustomUrlInput(event.target.value)}
-                placeholder="Paste YouTube URL"
-                type="text"
-                value={customUrlInput}
-              />
-              <div className="flex items-center justify-between gap-3">
-                <button
-                  aria-label="Use YouTube URL"
-                  className="rounded-full border border-clay/10 px-4 py-2 text-sm text-clay transition hover:bg-white/5"
-                  onClick={applyCustomTrack}
-                  type="button"
-                >
-                  Use URL
-                </button>
-                {customUrlError ? (
-                  <span className="text-xs uppercase tracking-[0.16em] text-[#d9b8a3]">
-                    {customUrlError}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="w-full max-w-sm">
           <FocusTimer
             onBreakStart={() => {
               setTimerMode("break");
